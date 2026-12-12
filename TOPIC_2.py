@@ -5,7 +5,9 @@ import plotly.express as px
 df = px.data.iris()
 
 # Step 2: Create Dash application
-app = Dash(__name__)
+import os
+
+app = Dash(__name__, requests_pathname_prefix=os.environ.get("IRIS_PATH_PREFIX", "/"))
 server = app.server
 
 # Step 3: Define layout

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sem3-dash-visualization
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT wsgi:application
+    healthCheckPath: /_dash-layout
+    envVars:
+      - key: IRIS_PATH_PREFIX
+        value: /iris/
